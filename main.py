@@ -15,6 +15,7 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.getcwd()
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
+        assert 1 <= len(LINE.encode("utf-8")) <= 140, "entry must be 1-140 bytes"
         f.write(LINE)
 
 
